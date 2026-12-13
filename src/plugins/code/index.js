@@ -325,6 +325,7 @@ export function createCodePlugin(config = {}) {
               try { context.getData() } catch { return false }
               return matchesRefresh()
             }
+            if (!runtime && ((text && language !== 'plaintext') || getHighlightRuntime())) ensureRuntime()
             highlight(codeElement, text, language, runtime, isCurrent)
             return isCurrent()
           }
@@ -361,7 +362,6 @@ export function createCodePlugin(config = {}) {
             wrapper.style.setProperty('--oe-code-font-size', fontSize + 'px')
             if (refresh()) mode()
           }
-          ensureRuntime()
           refreshers.add(refreshAfterLoad)
           project(data)
 
