@@ -8,8 +8,8 @@ import { dedentTextarea } from '../shared/dedentTextarea.js'
 import { indentTextarea } from '../shared/indentTextarea.js'
 import { createLanguageMenu } from './languageMenu.js'
 
-/** @import { BlockPluginRuntime, BlockPluginRuntimeContext, ConversionCapability, ConversionPayload, HtmlImportCapability, PasteCapability } from '../../plugin-kit/types.js' */
-/** @import { CodeData } from '../../shared/blockDataTypes.js' */
+/** @import { BlockPluginRuntime, BlockPluginRuntimeContext, ConversionCapability, ConversionPayload, HtmlImportCapability, PasteCapability } from '@shelamkoff/rector-model/plugin-kit/types' */
+/** @import { CodeData } from '@shelamkoff/rector-model/shared/blockDataTypes.js' */
 /** @import { HighlightRuntime } from '../../shared/highlightRuntime.js' */
 
 const editorStyles = new URL('./code.css?no-inline', import.meta.url).href
@@ -184,7 +184,7 @@ function highlight(element, code, language, runtime, isCurrent) {
 /**
  * Create an immutable Code block definition with optional syntax-highlighting runtime and stylesheet configuration.
  * @param {{hljs?: import('../../shared/highlightRuntime').HighlightRuntime, injectStyles?: boolean, css?: string}} [config]
- * @returns {import('../../plugin-kit/types').BlockPluginDefinition<{code:string,language:string,fontSize?:number}>}
+ * @returns {import('@shelamkoff/rector-model/plugin-kit/types').BlockPluginDefinition<{code:string,language:string,fontSize?:number}>}
  */
 export function createCodePlugin(config = {}) {
   if (!config || typeof config !== 'object' || Array.isArray(config)) throw new TypeError('Code configuration must be an object')

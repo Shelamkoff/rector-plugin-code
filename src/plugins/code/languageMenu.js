@@ -13,7 +13,7 @@ const LANGUAGES = Object.freeze([
 ])
 
 /** Scoped searchable language control; it owns presentation, never document data.
- * @param {Pick<import('../../plugin-kit/types').BlockInstanceContext, 'ownerDocument' | 'signal' | 'createId' | 'isReadOnly'>} context
+ * @param {Pick<import('@shelamkoff/rector-model/plugin-kit/types').BlockInstanceContext, 'ownerDocument' | 'signal' | 'createId' | 'isReadOnly'>} context
  * @param {(key:string,fallback?:string)=>string} translate
  * @param {(value:string)=>void} select
  * @returns {{element: HTMLDivElement, label: HTMLSpanElement, update: (language: string) => void, setEditable: (value: boolean) => void, destroy: () => void}} Scoped language selector view.
